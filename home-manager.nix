@@ -1,5 +1,5 @@
 # home-manager.nix - Home Manager module configuration
-{ typewritten-theme, tshmux, wrappers }:
+{ typewritten-theme, wrappers }:
 
 { config, lib, pkgs, ... }:
 
@@ -7,7 +7,7 @@ let
   inherit (lib) mkEnableOption mkIf mkOption types optional;
   cfg = config.programs.zshmul;
   zshmulPackage = import ./packages.nix {
-    inherit pkgs wrappers typewritten-theme tshmux;
+    inherit pkgs wrappers typewritten-theme;
   };
 in {
   options.programs.zshmul = {
@@ -45,7 +45,6 @@ in {
     extraPackages = mkOption {
       type = types.listOf types.package;
       default = with pkgs; [
-        tshmux.packages.${pkgs.system}.default
         lazygit
         bat
         tree

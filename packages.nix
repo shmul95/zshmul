@@ -1,5 +1,5 @@
 # packages.nix - Package definitions and build logic using wrappers
-{ pkgs, wrappers, typewritten-theme, tshmux }:
+{ pkgs, wrappers, typewritten-theme }:
 
 let
   # Create a (as much minimal as possible) zshrc 
@@ -71,7 +71,6 @@ let
 
     runtimeInputs = with pkgs; [ 
       git lazygit bat tree wl-clipboard
-      tshmux.packages.${pkgs.system}.default 
     ];
 
     env = {
